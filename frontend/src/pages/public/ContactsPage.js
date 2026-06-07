@@ -12,7 +12,6 @@
 
 import React from 'react';
 import PageHero from '../../components/public/PageHero';
-import { useGetInTouch } from '../../components/public/GetInTouchModal';
 import { useLang } from '../../i18n';
 import {
   WhatsappLogo,
@@ -258,32 +257,9 @@ function AdvCard({ Icon, title, text }) {
   );
 }
 
-// ── Final CTA section ──────────────────────────────────────────────────
-function FinalCTA({ t }) {
-  const { open } = useGetInTouch();
-  return (
-    <section className="bibi-c2-cta" data-testid="contacts-cta-block">
-      <div className="bibi-c2-cta__inner">
-        <div className="bibi-c2-cta__kicker">{t.ctaKicker}</div>
-        <h2 className="bibi-c2-cta__title">{t.ctaTitle}</h2>
-        <p className="bibi-c2-cta__text">{t.ctaText}</p>
-        <button
-          type="button"
-          className="bibi-c2-cta__btn"
-          onClick={() =>
-            open({
-              source: 'contacts-page',
-              title: t.ctaBtn,
-            })
-          }
-          data-testid="contacts-cta-button"
-        >
-          {t.ctaBtn}
-        </button>
-      </div>
-    </section>
-  );
-}
+// Final CTA is handled by the global footer's hero band ("Привезём авто
+// мечты с аукциона до ключей.") — see Footer1 in /figma_home. We do NOT
+// render an extra CTA on this page to avoid a duplicate.
 
 // ── Main page ──────────────────────────────────────────────────────────
 export default function ContactsPage() {
@@ -364,8 +340,7 @@ export default function ContactsPage() {
           </div>
         </section>
 
-        {/* FINAL CTA */}
-        <FinalCTA t={t} />
+        {/* Final CTA — handled by the global footer hero band. */}
       </div>
     </div>
   );
