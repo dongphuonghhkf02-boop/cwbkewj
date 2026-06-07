@@ -181,17 +181,11 @@
   box-shadow: 0 6px 16px rgba(22, 46, 81, 0.22);
 }
 .vehIcon {
-  width: 34px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
   display: block;
-  background-color: currentColor;
-  -webkit-mask-repeat: no-repeat;
-          mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-          mask-position: center;
-  -webkit-mask-size: contain;
-          mask-size: contain;
+  color: currentColor;
 }
 
 /* ── Fuel type — 4 buttons in a row ───────────────────────────────── */
@@ -204,6 +198,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 7px;
   height: 42px;
   padding: 0 10px;
   background: #FFFFFF;
@@ -225,6 +220,11 @@
   border-color: #162E51;
   color: #FFFFFF;
   box-shadow: 0 6px 16px rgba(22, 46, 81, 0.22);
+}
+.fuelIcon {
+  flex-shrink: 0;
+  display: block;
+  color: currentColor;
 }
 
 /* ── Standard input shell (price field) ──────────────────────────── */

@@ -1,22 +1,26 @@
 [
   {
-    "content": "Sync repo into /app preserving .env",
+    "content": "Replace stub PNG-mask vehicle icons with premium Phosphor Icons (Car/Jeep/Truck/Van)",
     "status": "completed"
   },
   {
-    "content": "Install backend Python dependencies",
+    "content": "Add Phosphor icons to fuel type (GasPump/Drop/BatteryCharging/Lightning)",
     "status": "completed"
   },
   {
-    "content": "Install frontend yarn dependencies",
+    "content": "Update CSS for new SVG icons (currentColor, no mask)",
     "status": "completed"
   },
   {
-    "content": "Restart supervisor services & verify logs",
+    "content": "Verify backend /api/customs/compute logic for RU/BY × young/mid/old × electric/petrol",
     "status": "completed"
   },
   {
-    "content": "Smoke test backend API + frontend in browser",
+    "content": "Verify admin tariff edit + reset flow end-to-end",
+    "status": "completed"
+  },
+  {
+    "content": "Visual confirm new icons render on preview URL",
     "status": "completed"
   }
 ]

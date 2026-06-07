@@ -19,6 +19,16 @@ import React, {
 import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { toast } from 'sonner';
+import {
+  Car as PhCar,
+  Jeep as PhJeep,
+  Truck as PhTruck,
+  Van as PhVan,
+  GasPump as PhGasPump,
+  Drop as PhDrop,
+  BatteryCharging as PhBattery,
+  Lightning as PhLightning,
+} from '@phosphor-icons/react';
 import { useLang } from '../../i18n';
 import styles from './CalculatorPage.module.css';
 import PageHero from '../../components/public/PageHero';
@@ -164,18 +174,22 @@ const DESTINATIONS = [
   { code: 'ru', flag: '/figma/flag-ru.svg' },
 ];
 
-/* ── Vehicle icons (silhouettes from the original Figma kit at
- *   /figma/calc/veh-*.png). Rendered via CSS mask-image so the colour
- *   follows `currentColor` — automatically white on the active navy card,
- *   grey on inactive cards, navy on hover. */
+/* ── Vehicle icons — Phosphor Icons (premium duotone weight).
+ *   Цвет наследуется через currentColor, так что иконка автоматически
+ *   белая на активной navy-карточке, серая на неактивной и navy на hover. */
 const VEHICLE_TYPES = [
-  { code: 'sedan',  icon: '/figma/calc/veh-sedan.png'  },
-  { code: 'suv',    icon: '/figma/calc/veh-suv.png'    },
-  { code: 'pickup', icon: '/figma/calc/veh-pickup.png' },
-  { code: 'van',    icon: '/figma/calc/veh-van.png'    },
+  { code: 'sedan',  Icon: PhCar   },
+  { code: 'suv',    Icon: PhJeep  },
+  { code: 'pickup', Icon: PhTruck },
+  { code: 'van',    Icon: PhVan   },
 ];
 
-const FUEL_TYPES = ['petrol', 'diesel', 'hybrid', 'electric'];
+const FUEL_TYPES = [
+  { code: 'petrol',   Icon: PhGasPump   },
+  { code: 'diesel',   Icon: PhDrop      },
+  { code: 'hybrid',   Icon: PhBattery   },
+  { code: 'electric', Icon: PhLightning },
+];
 
 const VOLUMES_L = [
   '1.0', '1.2', '1.4', '1.6', '1.8',
@@ -482,6 +496,7 @@ export default function CalculatorPage() {
                 <div className={styles.vehRow} role="radiogroup" aria-label={T.vehicleLabel}>
                   {VEHICLE_TYPES.map((v) => {
                     const active = vehicle === v.code;
+                    const Icon = v.Icon;
                     return (
                       <button
                         key={v.code}
@@ -492,12 +507,10 @@ export default function CalculatorPage() {
                         onClick={() => setVehicle(v.code)}
                         className={`${styles.vehCard} ${active ? styles.vehCardActive : ''}`}
                       >
-                        <span
+                        <Icon
                           className={styles.vehIcon}
-                          style={{
-                            WebkitMaskImage: `url(${v.icon})`,
-                            maskImage: `url(${v.icon})`,
-                          }}
+                          size={30}
+                          weight="duotone"
                           aria-hidden="true"
                         />
                         <span>{T[v.code] || v.code}</span>
@@ -534,18 +547,20 @@ export default function CalculatorPage() {
                       hybrid: T.fuelHybrid,
                       electric: T.fuelElectric,
                     };
-                    const active = fuel === f;
+                    const active = fuel === f.code;
+                    const Icon = f.Icon;
                     return (
                       <button
-                        key={f}
+                        key={f.code}
                         type="button"
                         role="tab"
                         aria-selected={active}
-                        data-testid={`fuel-${f}`}
-                        onClick={() => setFuel(f)}
+                        data-testid={`fuel-${f.code}`}
+                        onClick={() => setFuel(f.code)}
                         className={`${styles.fuelBtn} ${active ? styles.fuelActive : ''}`}
                       >
-                        {labels[f]}
+                        <Icon className={styles.fuelIcon} size={18} weight="duotone" aria-hidden="true" />
+                        <span>{labels[f.code]}</span>
                       </button>
                     );
                   })}
