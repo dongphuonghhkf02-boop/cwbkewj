@@ -28,7 +28,7 @@
  * organisation has been transformed. Admin-driven fields keep working.
  */
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import axios from "axios";
 import BUTTON1 from "./b-u-t-t-o-n1";
 import { useGetInTouch } from "../../components/public/GetInTouchModal";
@@ -118,6 +118,10 @@ const Footer1 = ({ className = "" }) => {
   const { lang } = useLang();
   const T = lang === "ru" ? FOOTER_T.ru : FOOTER_T.en;
   const [siteInfo, setSiteInfo] = useState(null);
+  const { pathname } = useLocation();
+  // На странице /contacts есть свой выделенный final-CTA блок —
+  // прячем дублирующий hero-CTA внутри глобального футера.
+  const hideHeroCta = pathname === "/contacts";
 
   useEffect(() => {
     let cancelled = false;
@@ -199,6 +203,7 @@ const Footer1 = ({ className = "" }) => {
   return (
     <section className={[styles.footer, className].join(" ")}>
       {/* ── (1) TOP HERO BAND ───────────────────────────────────────────── */}
+      {!hideHeroCta && (
       <div className={styles.hero}>
         <span className={`${styles.cornerTick} ${styles.cornerTL}`} aria-hidden="true" />
         <span className={`${styles.cornerTick} ${styles.cornerBR}`} aria-hidden="true" />
@@ -242,6 +247,7 @@ const Footer1 = ({ className = "" }) => {
           </div>
         </div>
       </div>
+      )}
 
       {/* ── (2) MAIN GRID — 4 columns ───────────────────────────────────── */}
       <div className={styles.grid}>

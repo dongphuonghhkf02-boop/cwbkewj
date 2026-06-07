@@ -70,9 +70,9 @@ const T = {
     emailCta: 'Написать письмо',
 
     advKicker: '// Почему так удобно',
-    advTitle: 'Без офиса, без очередей,\nбез лишних звонков.',
+    advTitle: 'Всё онлайн — быстро,\nпрозрачно и под контролем.',
     advSubline:
-      'Весь процесс ведётся онлайн: от подбора авто до доставки под ключ. Это экономит время и делает сделку прозрачной.',
+      'Подбор автомобиля, расчёт, договор и доставка — каждый шаг ведётся в одной заявке. Вы видите процесс, мы держим сроки.',
 
     adv1Title: 'Ответ за 15 минут',
     adv1Text: 'SLA по первому ответу — 15 минут в рабочее время, не дольше часа ночью.',
@@ -128,9 +128,9 @@ const T = {
     emailCta: 'Send email',
 
     advKicker: '// Why it works',
-    advTitle: 'No office. No queues.\nNo unnecessary calls.',
+    advTitle: 'Fully online — fast,\ntransparent and on track.',
     advSubline:
-      'Everything is online — from car selection to under-key delivery. Saves time and keeps the deal transparent.',
+      'Car selection, quotes, contract and delivery — every step lives inside one request. You see the progress, we hold the deadlines.',
 
     adv1Title: 'Reply in 15 min',
     adv1Text: 'First-response SLA is 15 minutes during the day, under an hour at night.',
