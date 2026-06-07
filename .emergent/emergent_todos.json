@@ -1,0 +1,22 @@
+[
+  {
+    "content": "Sync repo into /app preserving .env",
+    "status": "completed"
+  },
+  {
+    "content": "Install backend Python dependencies",
+    "status": "completed"
+  },
+  {
+    "content": "Install frontend yarn dependencies",
+    "status": "completed"
+  },
+  {
+    "content": "Restart supervisor services & verify logs",
+    "status": "completed"
+  },
+  {
+    "content": "Smoke test backend API + frontend in browser",
+    "status": "completed"
+  }
+]
