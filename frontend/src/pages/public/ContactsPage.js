@@ -1,214 +1,372 @@
 /**
- * DM Auto — Contacts page (V6) — EN/RU i18n.
+ * ContactsPage — DM Auto Contacts, V7 (2026-06-07).
+ *
+ * Полностью переписан без Болгарии / карты / физического офиса.
+ * Дизайн строго в стиле Welcome (figma_home):
+ *   • Cream-фон (#F5F0E8), navy текст (#0F1729), amber акценты (#FEAE00).
+ *   • Editorial hero с amber-kicker `// ОНЛАЙН-СЕРВИС`.
+ *   • 4 канальных карточки (WhatsApp / Telegram / Phone / Email).
+ *   • Блок "Почему так удобнее" — 3 преимущества.
+ *   • Footer-CTA c кнопкой "Связаться с нами" → GetInTouchModal.
  */
 
-import React, { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-// Header / Footer come from <PublicLayout /> at the route level — do not import here.
-import AnimatedHeading from '../../components/AnimatedHeading';
-import DmAutoOfficeMap from '../../components/public/DmAutoOfficeMap';
+import React from 'react';
 import PageHero from '../../components/public/PageHero';
-import useInView from '../../components/useInView';
 import { useGetInTouch } from '../../components/public/GetInTouchModal';
 import { useLang } from '../../i18n';
+import {
+  WhatsappLogo,
+  TelegramLogo,
+  Phone,
+  EnvelopeSimple,
+  Clock,
+  Lightning,
+  ShieldCheck,
+  Headset,
+  ArrowUpRight,
+} from '@phosphor-icons/react';
 import './ContactsPage.css';
 
-const ASSET = '/contacts';
+// ── Конфигурация контактов (правится в одном месте) ───────────────────
+const CONTACTS = {
+  whatsappPhone: '+375291234567',     // E.164 без пробелов — для wa.me
+  whatsappLabel: '+375 29 123 45 67',
+  telegram: 'dm_auto_support',         // без @
+  phone: '+375291234567',
+  phoneLabel: '+375 29 123 45 67',
+  email: 'info@dm-auto.online',
+};
 
 const T = {
-  en: {
-    home: 'HOME',
-    crumb: 'contacts',
-    title: 'contacts',
-    taglineLine1: 'We work across',
-    taglineLine2: 'Belarus and Russia.',
-    addressLabel: 'Our Office Address:',
-    addressLine1: 'Belarus, Minsk — by appointment',
-    addressLine2: 'Russia, Moscow — by appointment',
-    workingHours: 'Availability: Mon – Sun · 24/7',
-    phoneLabel: 'Phone Number:',
-    emailLabel: 'Email:',
-    contactUsBtn: 'Reach out to us',
-    contactUsHint: 'Have a question? Drop us a line and our team will get back to you within one business day.',
-  },
   ru: {
     home: 'ГЛАВНАЯ',
     crumb: 'контакты',
     title: 'контакты',
-    taglineLine1: 'Работаем по',
-    taglineLine2: 'Беларуси и России.',
-    addressLabel: 'Адрес офиса:',
-    addressLine1: 'Беларусь, Минск — по записи',
-    addressLine2: 'Россия, Москва — по записи',
-    workingHours: 'Доступность: Пн – Вс · 24/7',
-    phoneLabel: 'Номер телефона:',
-    emailLabel: 'Email:',
-    contactUsBtn: 'Связаться с нами',
-    contactUsHint: 'Есть вопрос? Напишите нам — наша команда ответит в течение одного рабочего дня.',
+
+    kicker: '// Онлайн-сервис',
+    headline: 'Свяжитесь с нами\nудобным способом.',
+    subline:
+      'Мы работаем по Беларуси и России. Команда на связи 24/7 — пишите в любой мессенджер, звоните по телефону или отправляйте email.',
+
+    channelsKicker: '// Каналы связи',
+    channelsTitle: 'Выберите, где вам удобнее',
+    channelsSubline:
+      'Любой из каналов ниже ведёт к одному и тому же менеджеру — ответим в первом, в котором напишете.',
+
+    waTitle: 'WhatsApp',
+    waHint: 'Самый быстрый канал — обычно отвечаем за 5–10 минут.',
+    waCta: 'Открыть WhatsApp',
+
+    tgTitle: 'Telegram',
+    tgHint: 'Удобно скидывать ссылки на лоты и обмениваться файлами.',
+    tgCta: 'Открыть Telegram',
+
+    phoneTitle: 'Телефон',
+    phoneHint: 'Звоните или отправьте SMS — линия доступна круглосуточно.',
+    phoneCta: 'Позвонить',
+
+    emailTitle: 'Email',
+    emailHint: 'Для развёрнутых вопросов и пересылки документов.',
+    emailCta: 'Написать письмо',
+
+    advKicker: '// Почему так удобно',
+    advTitle: 'Без офиса, без очередей,\nбез лишних звонков.',
+    advSubline:
+      'Весь процесс ведётся онлайн: от подбора авто до доставки под ключ. Это экономит время и делает сделку прозрачной.',
+
+    adv1Title: 'Ответ за 15 минут',
+    adv1Text: 'SLA по первому ответу — 15 минут в рабочее время, не дольше часа ночью.',
+
+    adv2Title: 'Связь 24/7',
+    adv2Text: 'Менеджеры на связи каждый день, без выходных и обеденных перерывов.',
+
+    adv3Title: 'Без скрытых комиссий',
+    adv3Text: 'Все расчёты, договоры и платежи — фиксируем в одной заявке. Никаких сюрпризов на финале.',
+
+    hoursLabel: 'Режим работы',
+    hoursValue: 'Пн–Вс · 24/7',
+    regionsLabel: 'Регионы работы',
+    regionsValue: 'Беларусь · Россия',
+    responseLabel: 'Скорость ответа',
+    responseValue: 'до 15 минут',
+
+    ctaKicker: '// Готовы к следующему шагу?',
+    ctaTitle: 'Расскажите, какой автомобиль вы ищете.',
+    ctaText:
+      'Оставьте заявку — менеджер свяжется в течение 15 минут, подберёт варианты и рассчитает стоимость под ключ.',
+    ctaBtn: 'Связаться с нами',
+  },
+  en: {
+    home: 'HOME',
+    crumb: 'contacts',
+    title: 'contacts',
+
+    kicker: '// Online service',
+    headline: 'Reach out — pick\nyour favourite channel.',
+    subline:
+      'We work across Belarus and Russia. The team is online 24/7 — ping us on any messenger, call by phone, or send an email.',
+
+    channelsKicker: '// Contact channels',
+    channelsTitle: 'Choose what works for you',
+    channelsSubline:
+      'Every channel below goes to the same manager — we will reply on the first one you reach us at.',
+
+    waTitle: 'WhatsApp',
+    waHint: 'The fastest channel — usually under 10 minutes.',
+    waCta: 'Open WhatsApp',
+
+    tgTitle: 'Telegram',
+    tgHint: 'Handy for sharing auction links and files.',
+    tgCta: 'Open Telegram',
+
+    phoneTitle: 'Phone',
+    phoneHint: 'Call or text — the line is open around the clock.',
+    phoneCta: 'Call now',
+
+    emailTitle: 'Email',
+    emailHint: 'For detailed questions and paperwork.',
+    emailCta: 'Send email',
+
+    advKicker: '// Why it works',
+    advTitle: 'No office. No queues.\nNo unnecessary calls.',
+    advSubline:
+      'Everything is online — from car selection to under-key delivery. Saves time and keeps the deal transparent.',
+
+    adv1Title: 'Reply in 15 min',
+    adv1Text: 'First-response SLA is 15 minutes during the day, under an hour at night.',
+
+    adv2Title: 'Available 24/7',
+    adv2Text: 'Managers online every day, with no off-hours and no lunch breaks.',
+
+    adv3Title: 'No hidden fees',
+    adv3Text: 'All quotes, contracts and payments stay inside one request. No surprises at closing.',
+
+    hoursLabel: 'Working hours',
+    hoursValue: 'Mon–Sun · 24/7',
+    regionsLabel: 'Regions',
+    regionsValue: 'Belarus · Russia',
+    responseLabel: 'Response time',
+    responseValue: 'within 15 min',
+
+    ctaKicker: '// Ready for the next step?',
+    ctaTitle: 'Tell us which car you are looking for.',
+    ctaText:
+      'Drop a request — our manager will get back within 15 minutes, suggest options and quote the full under-key price.',
+    ctaBtn: 'Get in touch',
   },
 };
 
-function Hero({ t }) {
+// ── Каналы связи ───────────────────────────────────────────────────────
+function buildChannels(t) {
+  const phoneClean = CONTACTS.whatsappPhone.replace(/\D/g, '');
+  return [
+    {
+      key: 'whatsapp',
+      Icon: WhatsappLogo,
+      title: t.waTitle,
+      hint: t.waHint,
+      value: CONTACTS.whatsappLabel,
+      cta: t.waCta,
+      href: `https://wa.me/${phoneClean}`,
+      external: true,
+      accent: 'green',
+    },
+    {
+      key: 'telegram',
+      Icon: TelegramLogo,
+      title: t.tgTitle,
+      hint: t.tgHint,
+      value: `@${CONTACTS.telegram}`,
+      cta: t.tgCta,
+      href: `https://t.me/${CONTACTS.telegram}`,
+      external: true,
+      accent: 'blue',
+    },
+    {
+      key: 'phone',
+      Icon: Phone,
+      title: t.phoneTitle,
+      hint: t.phoneHint,
+      value: CONTACTS.phoneLabel,
+      cta: t.phoneCta,
+      href: `tel:${CONTACTS.phone}`,
+      external: false,
+      accent: 'navy',
+    },
+    {
+      key: 'email',
+      Icon: EnvelopeSimple,
+      title: t.emailTitle,
+      hint: t.emailHint,
+      value: CONTACTS.email,
+      cta: t.emailCta,
+      href: `mailto:${CONTACTS.email}`,
+      external: false,
+      accent: 'amber',
+    },
+  ];
+}
+
+// ── Editorial section header ───────────────────────────────────────────
+function SectionHead({ kicker, title, subline }) {
   return (
-    <PageHero
-      home={t.home}
-      crumbs={[{ label: t.crumb }]}
-      title={t.title}
-      testId="contacts-hero"
-      className="bibi-contacts-hero"
-    />
+    <header className="bibi-c2-head">
+      <div className="bibi-c2-kicker">{kicker}</div>
+      <h2 className="bibi-c2-title" style={{ whiteSpace: 'pre-line' }}>{title}</h2>
+      {subline ? <p className="bibi-c2-subline">{subline}</p> : null}
+    </header>
   );
 }
 
-function PinTagline({ t }) {
-  const [pinRef, inView] = useInView();
-  // Sequential reveal — title ("contacts") animates first via PageHero, then
-  // this block (pin + tagline) follows. Stays in sync with the site-wide
-  // diagonal slide-up so /catalog, /calculator, /about, /contacts all speak
-  // the same visual language.
-  const pageTitle = String(t.title || '');
-  const titleChars = pageTitle.replace(/\s/g, '').length;
-  const blockBaseDelay = titleChars * 28 + 220; // ms — start after title wave
-  const tagline = `${t.taglineLine1} ${t.taglineLine2}`;
+// ── Channel card ───────────────────────────────────────────────────────
+function ChannelCard({ ch }) {
+  const Icon = ch.Icon;
   return (
-    <div ref={pinRef} className={`bibi-contacts__pin-block ${inView ? 'is-visible' : ''}`}>
-      <div className="bibi-contacts__pin-inner">
-        <img
-          className="bibi-contacts__pin reveal reveal--block-pop"
-          style={{ animationDelay: `${blockBaseDelay}ms` }}
-          src={`${ASSET}/weui-location-filled.svg`}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-        />
-        <AnimatedHeading
-          as="h2"
-          className="bibi-contacts__tagline"
-          text={tagline}
-          baseDelay={blockBaseDelay + 120}
-        />
+    <a
+      href={ch.href}
+      target={ch.external ? '_blank' : undefined}
+      rel={ch.external ? 'noreferrer noopener' : undefined}
+      className={`bibi-c2-channel bibi-c2-channel--${ch.accent}`}
+      data-testid={`contacts-channel-${ch.key}`}
+    >
+      <div className="bibi-c2-channel__top">
+        <span className="bibi-c2-channel__icon" aria-hidden="true">
+          <Icon size={26} weight="duotone" />
+        </span>
+        <span className="bibi-c2-channel__ext" aria-hidden="true">
+          <ArrowUpRight size={18} weight="bold" />
+        </span>
       </div>
+      <h3 className="bibi-c2-channel__title">{ch.title}</h3>
+      <p className="bibi-c2-channel__hint">{ch.hint}</p>
+      <div className="bibi-c2-channel__value">{ch.value}</div>
+      <div className="bibi-c2-channel__cta">{ch.cta}</div>
+    </a>
+  );
+}
+
+// ── Advantage card ─────────────────────────────────────────────────────
+function AdvCard({ Icon, title, text }) {
+  return (
+    <div className="bibi-c2-adv">
+      <span className="bibi-c2-adv__icon" aria-hidden="true">
+        <Icon size={24} weight="duotone" />
+      </span>
+      <h4 className="bibi-c2-adv__title">{title}</h4>
+      <p className="bibi-c2-adv__text">{text}</p>
     </div>
   );
 }
 
-function MapAndInfo({ t }) {
-  const [rowRef, inView] = useInView();
-  return (
-    <section ref={rowRef} className={`bibi-contacts__row ${inView ? 'is-visible' : ''}`}>
-      <div className="bibi-contacts__photo reveal reveal--block-pop" style={{ animationDelay: '120ms' }}>
-        <DmAutoOfficeMap />
-      </div>
-
-      <div className="bibi-contacts__info" data-stagger="80" style={{ '--stagger-step': '140ms' }}>
-        <div className="bibi-contacts__info-block">
-          <span className="bibi-contacts__label">{t.addressLabel}</span>
-          <h3 className="bibi-contacts__addr">
-            {t.addressLine1}
-            <br />
-            {t.addressLine2}
-          </h3>
-          <span className="bibi-contacts__hours">{t.workingHours}</span>
-        </div>
-
-        <div className="bibi-contacts__info-block" id="phone">
-          <span className="bibi-contacts__label">{t.phoneLabel}</span>
-          <div className="bibi-contacts__phones">
-            <a href="tel:+359875313158">+359 875 313 158</a>
-            <a href="tel:+359897884804">+359 897 884 804</a>
-          </div>
-        </div>
-
-        <div className="bibi-contacts__info-block">
-          <span className="bibi-contacts__label">{t.emailLabel}</span>
-          <a className="bibi-contacts__email" href="mailto:info@dm-auto.bg">
-            info@dm-auto.bg
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ContactsBody({ t }) {
-  return (
-    <section className="bibi-contacts">
-      <div className="bibi-container">
-        <PinTagline t={t} />
-        <MapAndInfo t={t} />
-        <ContactUsCTA t={t} />
-      </div>
-    </section>
-  );
-}
-
-/**
- * ContactUsCTA — a centred yellow pill button below the map+info row.
- * Clicking it opens the global GetInTouch modal (the same form used by the
- * homepage / footer), giving visitors a second, unmistakable way to reach
- * us straight from the Contacts page. The label intentionally differs
- * from "Get in touch" (which lives in the header / footer) so the two
- * CTAs don't read as a duplicate.
- */
-function ContactUsCTA({ t }) {
+// ── Final CTA section ──────────────────────────────────────────────────
+function FinalCTA({ t }) {
   const { open } = useGetInTouch();
   return (
-    <div className="bibi-contacts-cta" data-testid="contacts-cta-block">
-      <p className="bibi-contacts-cta__hint">{t.contactUsHint}</p>
-      <button
-        type="button"
-        className="bibi-contacts-cta__btn"
-        onClick={() =>
-          open({
-            source: 'contacts-page',
-            title: t.contactUsBtn,
-            subtitle: t.contactUsHint,
-          })
-        }
-        data-testid="contacts-cta-button"
-      >
-        {t.contactUsBtn}
-      </button>
-    </div>
+    <section className="bibi-c2-cta" data-testid="contacts-cta-block">
+      <div className="bibi-c2-cta__inner">
+        <div className="bibi-c2-cta__kicker">{t.ctaKicker}</div>
+        <h2 className="bibi-c2-cta__title">{t.ctaTitle}</h2>
+        <p className="bibi-c2-cta__text">{t.ctaText}</p>
+        <button
+          type="button"
+          className="bibi-c2-cta__btn"
+          onClick={() =>
+            open({
+              source: 'contacts-page',
+              title: t.ctaBtn,
+            })
+          }
+          data-testid="contacts-cta-button"
+        >
+          {t.ctaBtn}
+        </button>
+      </div>
+    </section>
   );
 }
 
+// ── Main page ──────────────────────────────────────────────────────────
 export default function ContactsPage() {
   const { lang } = useLang();
   const t = lang === 'ru' ? T.ru : T.en;
-  const location = useLocation();
-
-  // Smoothly scroll to the phone block when the URL contains #phone (or the
-  // legacy #phones anchor used by some older links).
-  useEffect(() => {
-    const hash = (location.hash || '').replace('#', '').toLowerCase();
-    if (!hash) return;
-    if (hash !== 'phone' && hash !== 'phones') return;
-
-    const tryScroll = () => {
-      const el = document.getElementById('phone');
-      if (el) {
-        const rect = el.getBoundingClientRect();
-        const targetY = window.scrollY + rect.top - (window.innerHeight / 2 - rect.height / 2);
-        window.scrollTo({ top: Math.max(targetY, 0), behavior: 'smooth' });
-        return true;
-      }
-      return false;
-    };
-
-    // Element may not yet be mounted on first paint; retry briefly.
-    let attempts = 0;
-    const id = setInterval(() => {
-      attempts += 1;
-      if (tryScroll() || attempts > 10) clearInterval(id);
-    }, 80);
-    return () => clearInterval(id);
-  }, [location.hash, location.key]);
+  const channels = buildChannels(t);
 
   return (
-    <div className="bibi-about" data-testid="contacts-page">
-      <Hero t={t} />
-      <ContactsBody t={t} />
+    <div className="bibi-c2-page" data-testid="contacts-page">
+      <PageHero
+        home={t.home}
+        crumbs={[{ label: t.crumb }]}
+        title={t.title}
+        testId="contacts-hero"
+        className="bibi-contacts-hero"
+      />
+
+      <div className="bibi-c2-container">
+        {/* HERO BLOCK */}
+        <section className="bibi-c2-hero">
+          <SectionHead
+            kicker={t.kicker}
+            title={t.headline}
+            subline={t.subline}
+          />
+
+          {/* Quick facts strip */}
+          <div className="bibi-c2-facts">
+            <div className="bibi-c2-fact">
+              <Clock size={20} weight="duotone" className="bibi-c2-fact__icon" />
+              <div>
+                <div className="bibi-c2-fact__label">{t.hoursLabel}</div>
+                <div className="bibi-c2-fact__value">{t.hoursValue}</div>
+              </div>
+            </div>
+            <div className="bibi-c2-fact">
+              <Lightning size={20} weight="duotone" className="bibi-c2-fact__icon" />
+              <div>
+                <div className="bibi-c2-fact__label">{t.responseLabel}</div>
+                <div className="bibi-c2-fact__value">{t.responseValue}</div>
+              </div>
+            </div>
+            <div className="bibi-c2-fact">
+              <Headset size={20} weight="duotone" className="bibi-c2-fact__icon" />
+              <div>
+                <div className="bibi-c2-fact__label">{t.regionsLabel}</div>
+                <div className="bibi-c2-fact__value">{t.regionsValue}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CHANNELS GRID */}
+        <section className="bibi-c2-channels-section">
+          <SectionHead
+            kicker={t.channelsKicker}
+            title={t.channelsTitle}
+            subline={t.channelsSubline}
+          />
+          <div className="bibi-c2-channels-grid">
+            {channels.map((ch) => (
+              <ChannelCard key={ch.key} ch={ch} />
+            ))}
+          </div>
+        </section>
+
+        {/* ADVANTAGES */}
+        <section className="bibi-c2-adv-section">
+          <SectionHead
+            kicker={t.advKicker}
+            title={t.advTitle}
+            subline={t.advSubline}
+          />
+          <div className="bibi-c2-adv-grid">
+            <AdvCard Icon={Lightning} title={t.adv1Title} text={t.adv1Text} />
+            <AdvCard Icon={Clock} title={t.adv2Title} text={t.adv2Text} />
+            <AdvCard Icon={ShieldCheck} title={t.adv3Title} text={t.adv3Text} />
+          </div>
+        </section>
+
+        {/* FINAL CTA */}
+        <FinalCTA t={t} />
+      </div>
     </div>
   );
 }

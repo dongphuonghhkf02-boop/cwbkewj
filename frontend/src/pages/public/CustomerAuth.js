@@ -744,7 +744,7 @@ export const CustomerLoginPage = () => {
                 className={[
                   'h-[42px] rounded-md text-[13px] font-semibold uppercase tracking-[0.1em] transition-all',
                   isLogin
-                    ? 'bg-[var(--accent-brand)] text-black'
+                    ? 'bg-[var(--accent-brand)] text-white'
                     : 'text-[var(--text-primary)]/70 hover:text-[var(--text-primary)]',
                 ].join(' ')}
                 data-testid="auth-tab-signin"
@@ -759,7 +759,7 @@ export const CustomerLoginPage = () => {
                 className={[
                   'h-[42px] rounded-md text-[13px] font-semibold uppercase tracking-[0.1em] transition-all',
                   !isLogin
-                    ? 'bg-[var(--accent-brand)] text-black'
+                    ? 'bg-[var(--accent-brand)] text-white'
                     : 'text-[var(--text-primary)]/70 hover:text-[var(--text-primary)]',
                 ].join(' ')}
                 data-testid="auth-tab-signup"
@@ -1073,7 +1073,7 @@ export const CustomerLoginPage = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full h-[54px] mt-2 bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] active:bg-[#E89D00] text-black rounded-md font-semibold text-[14px] tracking-[0.06em] uppercase transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full h-[54px] mt-2 bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] active:bg-[#0A1220] text-white rounded-md font-semibold text-[14px] tracking-[0.06em] uppercase transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 data-testid="login-submit-btn"
               >
                 {submitting ? (
@@ -1193,7 +1193,7 @@ export const CustomerLoginPage = () => {
               type="submit"
               disabled={challengeBusy || challengeCode.length !== 6}
               data-testid="login-challenge-submit"
-              className="mt-5 w-full h-[50px] rounded-md bg-[var(--accent-brand)] hover:bg-[#FFC04A] disabled:opacity-50 text-black text-[15px] font-bold tracking-wide transition-colors flex items-center justify-center gap-2"
+              className="mt-5 w-full h-[50px] rounded-md bg-[var(--accent-brand)] hover:bg-[#1A2740] disabled:opacity-50 text-white text-[15px] font-bold tracking-wide transition-colors flex items-center justify-center gap-2"
             >
               {challengeBusy ? <SpinnerGap size={18} className="animate-spin" /> : null}
               {challengeBusy ? 'Verifying…' : 'Verify & sign in'}

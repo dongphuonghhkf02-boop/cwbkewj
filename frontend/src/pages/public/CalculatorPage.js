@@ -20,10 +20,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { toast } from 'sonner';
 import {
-  Car as PhCar,
-  Jeep as PhJeep,
-  Truck as PhTruck,
-  Van as PhVan,
   GasPump as PhGasPump,
   Drop as PhDrop,
   BatteryCharging as PhBattery,
@@ -174,14 +170,15 @@ const DESTINATIONS = [
   { code: 'ru', flag: '/figma/flag-ru.svg' },
 ];
 
-/* ── Vehicle icons — Phosphor Icons (premium duotone weight).
- *   Цвет наследуется через currentColor, так что иконка автоматически
- *   белая на активной navy-карточке, серая на неактивной и navy на hover. */
+/* ── Vehicle icons (silhouettes from the original Figma kit at
+ *   /figma/calc/veh-*.png). Rendered via CSS mask-image so the colour
+ *   follows `currentColor` — automatically white on the active navy card,
+ *   grey on inactive cards, navy on hover. */
 const VEHICLE_TYPES = [
-  { code: 'sedan',  Icon: PhCar   },
-  { code: 'suv',    Icon: PhJeep  },
-  { code: 'pickup', Icon: PhTruck },
-  { code: 'van',    Icon: PhVan   },
+  { code: 'sedan',  icon: '/figma/calc/veh-sedan.png'  },
+  { code: 'suv',    icon: '/figma/calc/veh-suv.png'    },
+  { code: 'pickup', icon: '/figma/calc/veh-pickup.png' },
+  { code: 'van',    icon: '/figma/calc/veh-van.png'    },
 ];
 
 const FUEL_TYPES = [
@@ -496,7 +493,6 @@ export default function CalculatorPage() {
                 <div className={styles.vehRow} role="radiogroup" aria-label={T.vehicleLabel}>
                   {VEHICLE_TYPES.map((v) => {
                     const active = vehicle === v.code;
-                    const Icon = v.Icon;
                     return (
                       <button
                         key={v.code}
@@ -507,10 +503,12 @@ export default function CalculatorPage() {
                         onClick={() => setVehicle(v.code)}
                         className={`${styles.vehCard} ${active ? styles.vehCardActive : ''}`}
                       >
-                        <Icon
+                        <span
                           className={styles.vehIcon}
-                          size={30}
-                          weight="duotone"
+                          style={{
+                            WebkitMaskImage: `url(${v.icon})`,
+                            maskImage: `url(${v.icon})`,
+                          }}
                           aria-hidden="true"
                         />
                         <span>{T[v.code] || v.code}</span>

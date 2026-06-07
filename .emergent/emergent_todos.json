@@ -1,26 +1,22 @@
 [
   {
-    "content": "Replace stub PNG-mask vehicle icons with premium Phosphor Icons (Car/Jeep/Truck/Van)",
+    "content": "Calculator: vehicle PNG icons restored, fuel Phosphor icons kept",
     "status": "completed"
   },
   {
-    "content": "Add Phosphor icons to fuel type (GasPump/Drop/BatteryCharging/Lightning)",
+    "content": "Rewrite GetInTouchModal: light cream design, RU/EN, BY/RU phone validation, Budget field, readable contrasts",
     "status": "completed"
   },
   {
-    "content": "Update CSS for new SVG icons (currentColor, no mask)",
+    "content": "Fix CustomerLoginPage contrast: white text on navy buttons, no black-on-blue",
     "status": "completed"
   },
   {
-    "content": "Verify backend /api/customs/compute logic for RU/BY × young/mid/old × electric/petrol",
+    "content": "Rewrite ContactsPage: remove map/Bulgaria, welcome-style hero + WhatsApp/Telegram/Phone/Email cards + 24/7 + CTA",
     "status": "completed"
   },
   {
-    "content": "Verify admin tariff edit + reset flow end-to-end",
-    "status": "completed"
-  },
-  {
-    "content": "Visual confirm new icons render on preview URL",
+    "content": "Visual verify all 3 redesigned screens",
     "status": "completed"
   }
 ]

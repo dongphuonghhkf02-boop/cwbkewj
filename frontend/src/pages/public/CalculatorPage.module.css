@@ -181,11 +181,17 @@
   box-shadow: 0 6px 16px rgba(22, 46, 81, 0.22);
 }
 .vehIcon {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 24px;
   flex-shrink: 0;
   display: block;
-  color: currentColor;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+          mask-position: center;
+  -webkit-mask-size: contain;
+          mask-size: contain;
 }
 
 /* ── Fuel type — 4 buttons in a row ───────────────────────────────── */
